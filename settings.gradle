@@ -1,0 +1,2 @@
+rootProject.name = "qalam-ai-studio"
+include(":app")

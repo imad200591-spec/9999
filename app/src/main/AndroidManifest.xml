@@ -1,0 +1,15 @@
+<manifest package="com.qalam.ai">
+    <application
+        android:name="com.qalam.ai.QalamApplication"
+        android:allowBackup="false"
+        android:label="Qalam AI Studio"
+        android:theme="@style/Theme.Material3.DayNight">
+        <activity android:name="com.qalam.ai.MainActivity"
+                  android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
