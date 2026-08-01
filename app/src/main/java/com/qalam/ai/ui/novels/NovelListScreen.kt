@@ -8,11 +8,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.qalam.ai.domain.models.Novel
 
 @Composable
-fun NovelListScreen(onOpen: (String) -> Unit, vm: NovelListViewModel = viewModel()) {
+fun NovelListScreen(onOpen: (String) -> Unit, vm: NovelListViewModel = hiltViewModel()) {
     val novels by vm.novels.collectAsState()
     Scaffold(
         floatingActionButton = {

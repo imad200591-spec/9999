@@ -5,13 +5,16 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import io.noties.markwon.Markwon
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.viewinterop.AndroidView
+import android.widget.TextView
+import io.noties.markwon.Markwon
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
-fun EditorScreen(novelId: String, vm: EditorViewModel = viewModel()) {
+fun EditorScreen(novelId: String, vm: EditorViewModel = hiltViewModel()) {
     val context = LocalContext.current
     val markwon = remember { Markwon.create(context) }
 
@@ -32,9 +35,12 @@ fun EditorScreen(novelId: String, vm: EditorViewModel = viewModel()) {
             Spacer(Modifier.height(8.dp))
             Text("Preview:", style = MaterialTheme.typography.titleSmall)
             Surface(modifier = Modifier.fillMaxWidth().padding(8.dp)) {
-                // Simple markdown render into a Compose Text via Markwon's node-to-html or to Spannable.
-                // For brevity here we simply show raw markdown. Integration: use AndroidView with TextView + Markwon.setMarkdown(textView, text)
-                Text(text = text.text)
+                AndroidView(factory = { ctx ->
+                    TextView(ctx).apply {
+                        setTextIsSelectable(true)
+                        markwon.setMarkdown(this, text.text)
+                    }
+                }, modifier = Modifier.fillMaxWidth())
             }
         }
     }
